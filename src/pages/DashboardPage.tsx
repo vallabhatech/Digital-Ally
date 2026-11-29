@@ -5,14 +5,9 @@ import { analyzeAndTranslateDashboard } from '@/features/generation/geminiServic
 import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { LazyImage } from '@/components/LazyImage';
 import {
-  UserGroupIcon,
-  CalendarDaysIcon,
-  ChatBubbleOvalLeftEllipsisIcon,
-  DocumentChartBarIcon,
   BuildingStorefrontIcon,
   SparklesIcon,
   ArrowRightIcon,
-  PlusCircleIcon,
   StopCircleIcon,
   SpeakerWaveIcon,
   CodeIcon,

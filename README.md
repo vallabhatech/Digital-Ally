@@ -45,7 +45,7 @@ Requirements: Node.js 20 or newer and npm.
 ```bash
 git clone https://github.com/vallabhatech/Digital-Ally.git
 cd Digital-Ally
-npm ci
+npm install
 cp .env.example .env
 cp server/.env.example server/.env
 ```
