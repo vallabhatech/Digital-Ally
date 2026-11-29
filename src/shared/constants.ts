@@ -169,8 +169,7 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     subheadline: 'మీ వ్యాపారాన్ని వివరించండి మరియు మిగిలినది AI చూసుకుంటుంది. కోడింగ్ అవసరం లేదు.',
     speakButtonText: 'మీ వ్యాపారం గురించి మాట్లాడటానికి క్లిక్ చేయండి',
     generateButton: 'వెబ్‌సైట్ రూపొందించండి',
-    placeholder:
-      'ఉదా., "మేము సేంద్రీయ కాఫీ మరియు పేస్ట్రీలను విక్రయిస్తాము. నాకు ఆధునిక డిజైన్ కావాలి."',
+    placeholder: 'ఉదా., "మేము సేంద్రీయ కాఫీ మరియు పేస్ట్రీలను విక్రయిస్తాము. నాకు ఆధునిక డిజైన్ కావాలి."',
     placeholderAssistant: 'ఉదా., "హెడ్‌లైన్‌ను మరింత పెద్దదిగా చేయండి"',
     yourNamePlaceholder: 'మీ పేరు',
     businessNamePlaceholder: 'మీ వ్యాపారం పేరు',
@@ -193,10 +192,8 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     validationRequired: 'ఈ ఫీల్డ్ అవసరం.',
     validationEmail: 'దయచేసి చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామా నమోదు చేయండి.',
     validationPhone: 'దయచేసి చెల్లుబాటు అయ్యే ఫోన్ నంబర్ నమోదు చేయండి (7–20 అంకెలు).',
-    validationUrl:
-      'దయచేసి http:// లేదా https:// తో ప్రారంభమయ్యే చెల్లుబాటు అయ్యే URL నమోదు చేయండి.',
-    validationPassword:
-      'పాస్‌వర్డ్ కనీసం 8 అక్షరాలు, పెద్ద అక్షరం, చిన్న అక్షరం మరియు సంఖ్య ఉండాలి.',
+    validationUrl: 'దయచేసి http:// లేదా https:// తో ప్రారంభమయ్యే చెల్లుబాటు అయ్యే URL నమోదు చేయండి.',
+    validationPassword: 'పాస్‌వర్డ్ కనీసం 8 అక్షరాలు, పెద్ద అక్షరం, చిన్న అక్షరం మరియు సంఖ్య ఉండాలి.',
     validationMinLength: 'కనీసం {min} అక్షరాలు ఉండాలి.',
     validationMaxLength: 'గరిష్టంగా {max} అక్షరాలు మాత్రమే.',
     validationMinValue: 'కనీసం {min} ఉండాలి.',
@@ -207,8 +204,7 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     formStep1Title: '1. మీ వివరాలు',
     step1Subtitle: 'ఈ వివరాలు మీ కొత్త వెబ్‌సైట్‌లో చూపబడతాయి.',
     step2Title: '2. వ్యాపార వివరణ',
-    step2Subtitle:
-      'మీ వాయిస్‌ని ఉపయోగించండి లేదా ఏ భాషలోనైనా టైప్ చేయండి. మీకు వీలైనంత వివరంగా చెప్పండి!',
+    step2Subtitle: 'మీ వాయిస్‌ని ఉపయోగించండి లేదా ఏ భాషలోనైనా టైప్ చేయండి. మీకు వీలైనంత వివరంగా చెప్పండి!',
     step3Title: '3. శైలి',
     step3Subtitle: 'మీ బ్రాండ్‌కు సరిపోయే రంగుల పాలెట్‌ను ఎంచుకోండి.',
     listening: 'వినడం...',
@@ -221,8 +217,7 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     customizeAndRegenerate: 'అనుకూలీకరించండి & పునరుత్పత్తి చేయండి',
     regenerateButton: 'వెబ్‌సైట్‌ను పునరుత్పత్తి చేయండి',
     aiAssistant: 'AI సహాయకుడు',
-    aiAssistantHint:
-      'నిర్దిష్ట మార్పుల కోసం అడగండి, ఉదా., "సంప్రదింపు విభాగాన్ని మరింత ప్రముఖంగా చేయండి."',
+    aiAssistantHint: 'నిర్దిష్ట మార్పుల కోసం అడగండి, ఉదా., "సంప్రదింపు విభాగాన్ని మరింత ప్రముఖంగా చేయండి."',
     updateWithAssistant: 'సహాయకుడితో నవీకరించండి',
     yourChanges: 'మార్పులు చేసి పునరుత్పత్తి చేయండి',
     promoteYourSite: 'మీ సైట్‌ను ప్రచారం చేయండి',
@@ -272,8 +267,7 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     dashboard: 'डैशबोर्ड',
     examples: 'उदाहरण',
     headline1: 'मिनटों में अपनी वेबसाइट बनाएं।',
-    subheadline:
-      'अपने व्यवसाय का वर्णन करें और बाकी काम AI को करने दें। किसी कोडिंग की आवश्यकता नहीं है।',
+    subheadline: 'अपने व्यवसाय का वर्णन करें और बाकी काम AI को करने दें। किसी कोडिंग की आवश्यकता नहीं है।',
     speakButtonText: 'अपने व्यवसाय के बारे में बोलने के लिए क्लिक करें',
     generateButton: 'वेबसाइट बनाएं',
     placeholder: 'जैसे, "हम ऑर्गेनिक कॉफी और पेस्ट्री बेचते हैं। मुझे एक आधुनिक डिजाइन चाहिए।"',
@@ -312,8 +306,7 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     formStep1Title: '1. आपका विवरण',
     step1Subtitle: 'ये विवरण आपकी नई वेबसाइट पर दिखाए जाएंगे।',
     step2Title: '2. व्यवसाय विवरण',
-    step2Subtitle:
-      'अपनी आवाज़ का उपयोग करें या किसी भी भाषा में टाइप करें। जितना हो सके उतना वर्णनात्मक बनें!',
+    step2Subtitle: 'अपनी आवाज़ का उपयोग करें या किसी भी भाषा में टाइप करें। जितना हो सके उतना वर्णनात्मक बनें!',
     step3Title: '3. शैली',
     step3Subtitle: 'एक रंग पैलेट चुनें जो आपके ब्रांड के अनुकूल हो।',
     listening: 'सुन रहा है...',
