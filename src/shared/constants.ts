@@ -53,7 +53,7 @@ export const COLOR_PALETTES = [
 
 export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
   'en-US': {
-    dashboardSubtext: 'Manage your business performance and online presence in one place.',
+    dashboardSubtext: 'Review your business details and generated website. Traffic and campaign analytics are not connected yet.',
     websiteManagement: 'Website Management',
     websiteManagementSubtext: 'View your generated website or make changes to it.',
     viewWebsite: 'View Website',
@@ -145,9 +145,9 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     dashboardWelcome: 'Welcome to your Dashboard',
     dashboardPrompt: 'Generate your website first to see your business data here.',
     goToGenerator: 'Go to Generator',
-    aiAnalysis: 'AI Analysis',
+    aiAnalysis: 'AI Summary',
     aiAnalysisSubtext:
-      'Let AI analyze your dashboard and give you a spoken summary in your chosen language.',
+      'Get a spoken summary based only on your business name and website status. It does not use traffic or sales data.',
     analyzeAndSpeak: 'Analyze & Speak',
     analyzing: 'Analyzing...',
     stopSpeaking: 'Stop Speaking',
@@ -156,7 +156,7 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
   },
   'te-IN': {
     headline2: 'మీ వెబ్‌సైట్‌ను పొందండి.',
-    dashboardSubtext: 'మీ వ్యాపార పనితీరు మరియు ఆన్‌లైన్ ఉనికిని ఒకే చోట నిర్వహించండి.',
+    dashboardSubtext: 'మీ వ్యాపార వివరాలు మరియు రూపొందించిన వెబ్‌సైట్‌ను చూడండి. సందర్శకులు, అమ్మకాలు లేదా ప్రచార విశ్లేషణలు ఇంకా అనుసంధానించబడలేదు.',
     websiteManagement: 'వెబ్‌సైట్ నిర్వహణ',
     websiteManagementSubtext: 'మీరు రూపొందించిన వెబ్‌సైట్‌ను వీక్షించండి లేదా మార్చండి.',
     viewWebsite: 'వెబ్‌సైట్‌ను వీక్షించండి',
@@ -250,9 +250,9 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     dashboardWelcome: 'మీ డాష్‌బోర్డ్‌కు స్వాగతం',
     dashboardPrompt: 'మీ వ్యాపార డేటాను ఇక్కడ చూడటానికి ముందుగా మీ వెబ్‌సైట్‌ను రూపొందించండి.',
     goToGenerator: 'జెనరేటర్‌కు వెళ్లండి',
-    aiAnalysis: 'AI విశ్లేషణ',
+    aiAnalysis: 'AI సారాంశం',
     aiAnalysisSubtext:
-      'AI మీ డాష్‌బోర్డ్‌ను విశ్లేషించి, మీరు ఎంచుకున్న భాషలో మాట్లాడే సారాంశాన్ని అందించనివ్వండి.',
+      'మీ వ్యాపార పేరు మరియు వెబ్‌సైట్ స్థితి ఆధారంగా మాత్రమే మాట్లాడే సారాంశాన్ని పొందండి. ఇందులో ట్రాఫిక్ లేదా అమ్మకాల డేటా ఉండదు.',
     analyzeAndSpeak: 'విశ్లేషించి మాట్లాడండి',
     analyzing: 'విశ్లేషిస్తోంది...',
     stopSpeaking: 'మాట్లాడటం ఆపండి',
@@ -261,7 +261,7 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
   },
   'hi-IN': {
     headline2: 'अपनी वेबसाइट पाएं।',
-    dashboardSubtext: 'अपने व्यवसाय के प्रदर्शन और ऑनलाइन उपस्थिति को एक ही जगह प्रबंधित करें।',
+    dashboardSubtext: 'अपने व्यवसाय का विवरण और बनाई गई वेबसाइट देखें। विज़िटर, बिक्री या अभियान विश्लेषण अभी जुड़े नहीं हैं।',
     websiteManagement: 'वेबसाइट प्रबंधन',
     websiteManagementSubtext: 'अपनी बनाई गई वेबसाइट देखें या उसमें बदलाव करें।',
     viewWebsite: 'वेबसाइट देखें',
@@ -353,9 +353,9 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
     dashboardWelcome: 'आपके डैशबोर्ड में आपका स्वागत है',
     dashboardPrompt: 'अपना व्यावसायिक डेटा यहां देखने के लिए पहले अपनी वेबसाइट बनाएं।',
     goToGenerator: 'जेनरेटर पर जाएं',
-    aiAnalysis: 'एआई विश्लेषण',
+    aiAnalysis: 'एआई सारांश',
     aiAnalysisSubtext:
-      'एआई को आपके डैशबोर्ड का विश्लेषण करने दें और आपको आपकी चुनी हुई भाषा में एक मौखिक सारांश दें।',
+      'केवल व्यवसाय के नाम और वेबसाइट की स्थिति पर आधारित मौखिक सारांश पाएं। इसमें विज़िटर या बिक्री का डेटा शामिल नहीं है।',
     analyzeAndSpeak: 'विश्लेषण करें और बोलें',
     analyzing: 'विश्लेषण हो रहा है...',
     stopSpeaking: 'बोलना बंद करो',
@@ -457,8 +457,8 @@ Example output:
 `;
 
 export const DASHBOARD_ANALYSIS_PROMPT_TEMPLATE = `
-You are an expert business analyst AI. Your task is to analyze the provided dashboard data for a business and generate a concise summary.
-This summary must be in the user's requested language. Based on the data, you should also provide one key insight or actionable suggestion.
+You provide a short, accurate business status summary from the supplied snapshot.
+The snapshot may contain only a business name and whether a website was generated. It does not contain real traffic, sales, campaign, page-view, or review analytics.
 
 **Dashboard Data Snapshot:**
 {DASHBOARD_DATA}
@@ -467,11 +467,10 @@ This summary must be in the user's requested language. Based on the data, you sh
 * Language Name: {LANGUAGE_NAME}
 * Language Code: {LANGUAGE_CODE}
 
-**CRITICAL INSTRUCTIONS:**
-1.  Your entire response **MUST** be in the requested language ({LANGUAGE_NAME}).
-2.  The tone should be professional but encouraging.
-3.  Start with a greeting acknowledging the business name.
-4.  Summarize the key metrics provided.
-5.  End with one clear, actionable piece of advice based on the data.
-6.  Return **ONLY** the translated text. Do not include any English, markdown, or other text if the requested language is not English.
+**Instructions:**
+1. Respond entirely in the requested language ({LANGUAGE_NAME}).
+2. Be professional, concise, and encouraging.
+3. Do not invent metrics, activity, customer feedback, or business performance.
+4. If analytics are marked as not connected, say so plainly and suggest connecting an analytics source as the next step.
+5. Return only the translated summary, without markdown.
 `;

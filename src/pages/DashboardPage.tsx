@@ -64,14 +64,14 @@ export const DashboardPage: React.FC = () => {
     setError(null);
 
     try {
-      const mockDashboardData = `
-        Business: ${businessName}
-        Website Status: ${generatedCode ? 'Generated' : 'Not Generated'}
-        Recent Activity: Website generation completed
-        `;
+      const dashboardSnapshot = [
+        `Business: ${businessName}`,
+        `Generated website: ${generatedCode ? 'Yes' : 'No'}`,
+        'Traffic, sales, campaign, and review analytics: Not connected.',
+      ].join('\\n');
 
       const analysis = await analyzeAndTranslateDashboard({
-        dashboardData: mockDashboardData,
+        dashboardData: dashboardSnapshot,
         language,
       });
 
@@ -162,49 +162,6 @@ export const DashboardPage: React.FC = () => {
             </div>
           )}
         </DashboardCard>
-        <DashboardCard title={t('todaysVisitors')} icon={<UserGroupIcon className="w-7 h-7" />}>
-          <p className="text-4xl font-bold text-gray-900">1,234</p>
-          <p>
-            <strong>{t('peakTime')}:</strong> 2:15 PM
-          </p>
-          <p>
-            <strong>{t('mostViewed')}:</strong> {t('servicesPage')}
-          </p>
-        </DashboardCard>
-        <DashboardCard
-          title={t('campaignLaunches')}
-          icon={<CalendarDaysIcon className="w-7 h-7" />}
-        >
-          <p>
-            <strong>{t('upcoming')}:</strong> {t('summerSale')}
-          </p>
-          <p>
-            <strong>{t('past')}:</strong> {t('springLaunch')}
-          </p>
-          <button className="text-lime-600 font-semibold flex items-center gap-1 mt-2 hover:underline">
-            <PlusCircleIcon className="w-5 h-5" /> {t('newCampaign')}
-          </button>
-        </DashboardCard>
-        <DashboardCard
-          title={t('mostViewedPages')}
-          icon={<DocumentChartBarIcon className="w-7 h-7" />}
-        >
-          <ol className="list-decimal list-inside space-y-1">
-            <li>{t('homePage')}</li>
-            <li>{t('servicesPage')}</li>
-            <li>{t('aboutPage')}</li>
-          </ol>
-        </DashboardCard>
-        <DashboardCard
-          title={t('latestReviews')}
-          icon={<ChatBubbleOvalLeftEllipsisIcon className="w-7 h-7" />}
-        >
-          <p>"Great service! Very happy." - ⭐⭐⭐⭐⭐</p>
-          <p>"The product was okay." - ⭐⭐⭐☆☆</p>
-          <p>
-            <strong>{t('sentiment')}:</strong>{' '}
-            <span className="text-green-600 font-semibold">{t('positive')}</span>
-          </p>
         </DashboardCard>
       </div>
     </div>

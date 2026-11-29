@@ -19,6 +19,17 @@ describe('server config', () => {
     expect(getModelForTask('newsletter')).toBe('gemini-test');
   });
 
+  it('uses the documented Gemini model when no model override is configured', () => {
+    delete process.env.GEMINI_MODEL;
+    delete process.env.GEMINI_MODEL_WEBSITE;
+    delete process.env.GEMINI_MODEL_NEWSLETTER;
+    delete process.env.GEMINI_MODEL_ANALYSIS;
+
+    expect(getModelForTask('website')).toBe('gemini-2.5-flash');
+    expect(getModelForTask('newsletter')).toBe('gemini-2.5-flash');
+    expect(getModelForTask('analysis')).toBe('gemini-2.5-flash');
+  });
+
   it('returns public config without secrets', () => {
     const pub = getPublicConfig();
     expect(pub.models.website).toBe('gemini-website');
