@@ -5,3 +5,9 @@ public
 .env
 .env.example
 *.md
+
+# Generated test artifacts
+coverage/
+playwright-report/
+test-results/
+

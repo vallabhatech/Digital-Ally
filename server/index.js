@@ -6,7 +6,16 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from './genaiClient.js';
-import { getRedis, getMetrics, safeGet, safeSet, safeScan, safeDel, safePipeline, safeQuit } from './db.js';
+import {
+  getRedis,
+  getMetrics,
+  safeGet,
+  safeSet,
+  safeScan,
+  safeDel,
+  safePipeline,
+  safeQuit,
+} from './db.js';
 import { RingBuffer } from './ringBuffer.js';
 import cron from 'node-cron';
 import crypto from 'crypto';
@@ -125,9 +134,7 @@ function trackError(ip) {
 
   if (errors.length > ERROR_THRESHOLD) {
     blockedIPs.set(ip, now + BLOCK_DURATION);
-    console.warn(
-      `Client ${ip} blocked for 1 hour due to ${errors.length} errors in 10 minutes`
-    );
+    console.warn(`Client ${ip} blocked for 1 hour due to ${errors.length} errors in 10 minutes`);
   }
 
   if (now - lastBlockCleanup > BLOCK_CLEANUP_INTERVAL) {
@@ -630,9 +637,8 @@ async function handleHealth(req, res) {
       errors: dbMetrics.errors,
       cacheHits: dbMetrics.cacheHits,
       cacheMisses: dbMetrics.cacheMisses,
-      avgLatencyMs: dbMetrics.operations > 0
-        ? (dbMetrics.totalLatencyMs / dbMetrics.operations).toFixed(2)
-        : 0,
+      avgLatencyMs:
+        dbMetrics.operations > 0 ? (dbMetrics.totalLatencyMs / dbMetrics.operations).toFixed(2) : 0,
       lastError: dbMetrics.lastError,
     },
     gemini: {

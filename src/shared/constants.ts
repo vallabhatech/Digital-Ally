@@ -53,7 +53,8 @@ export const COLOR_PALETTES = [
 
 export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
   'en-US': {
-    dashboardSubtext: 'Review your business details and generated website. Traffic and campaign analytics are not connected yet.',
+    dashboardSubtext:
+      'Review your business details and generated website. Traffic and campaign analytics are not connected yet.',
     websiteManagement: 'Website Management',
     websiteManagementSubtext: 'View your generated website or make changes to it.',
     viewWebsite: 'View Website',
@@ -156,7 +157,8 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
   },
   'te-IN': {
     headline2: 'మీ వెబ్‌సైట్‌ను పొందండి.',
-    dashboardSubtext: 'మీ వ్యాపార వివరాలు మరియు రూపొందించిన వెబ్‌సైట్‌ను చూడండి. సందర్శకులు, అమ్మకాలు లేదా ప్రచార విశ్లేషణలు ఇంకా అనుసంధానించబడలేదు.',
+    dashboardSubtext:
+      'మీ వ్యాపార వివరాలు మరియు రూపొందించిన వెబ్‌సైట్‌ను చూడండి. సందర్శకులు, అమ్మకాలు లేదా ప్రచార విశ్లేషణలు ఇంకా అనుసంధానించబడలేదు.',
     websiteManagement: 'వెబ్‌సైట్ నిర్వహణ',
     websiteManagementSubtext: 'మీరు రూపొందించిన వెబ్‌సైట్‌ను వీక్షించండి లేదా మార్చండి.',
     viewWebsite: 'వెబ్‌సైట్‌ను వీక్షించండి',
@@ -261,7 +263,8 @@ export const TRANSLATIONS: { [key: string]: { [key: string]: string } } = {
   },
   'hi-IN': {
     headline2: 'अपनी वेबसाइट पाएं।',
-    dashboardSubtext: 'अपने व्यवसाय का विवरण और बनाई गई वेबसाइट देखें। विज़िटर, बिक्री या अभियान विश्लेषण अभी जुड़े नहीं हैं।',
+    dashboardSubtext:
+      'अपने व्यवसाय का विवरण और बनाई गई वेबसाइट देखें। विज़िटर, बिक्री या अभियान विश्लेषण अभी जुड़े नहीं हैं।',
     websiteManagement: 'वेबसाइट प्रबंधन',
     websiteManagementSubtext: 'अपनी बनाई गई वेबसाइट देखें या उसमें बदलाव करें।',
     viewWebsite: 'वेबसाइट देखें',

@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useEffect, useState } from 'react';
 import { useGeneration } from '@/hooks/useGeneration';
 import { checkGeminiHealth } from '@/features/generation/geminiService';
 import type { GeminiHealthStatus } from '@/features/generation/geminiService';
-import { LANGUAGES, TRANSLATIONS, COLOR_PALETTES } from '@/shared/constants';
+import { LANGUAGES, TRANSLATIONS } from '@/shared/constants';
 import type { AppContextType } from '@/shared/types';
 import {
   clearPrivacyPreference,

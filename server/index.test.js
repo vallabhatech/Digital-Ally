@@ -27,7 +27,12 @@ const mockRedisInstance = {
   pipeline: vi.fn(() => ({
     incr: vi.fn(),
     expire: vi.fn(),
-    exec: vi.fn().mockResolvedValue([[null, 1], [null, 1], [null, 1], [null, 1]]),
+    exec: vi.fn().mockResolvedValue([
+      [null, 1],
+      [null, 1],
+      [null, 1],
+      [null, 1],
+    ]),
   })),
   scan: vi.fn().mockResolvedValue(['0', []]),
   del: vi.fn().mockResolvedValue(0),
@@ -37,10 +42,22 @@ vi.mock('./db.js', () => {
   const actual = {};
   return {
     getRedis: () => mockRedisInstance,
-    getMetrics: () => ({ operations: 0, errors: 0, cacheHits: 0, cacheMisses: 0, totalLatencyMs: 0, lastError: null }),
+    getMetrics: () => ({
+      operations: 0,
+      errors: 0,
+      cacheHits: 0,
+      cacheMisses: 0,
+      totalLatencyMs: 0,
+      lastError: null,
+    }),
     safeGet: vi.fn().mockResolvedValue(null),
     safeSet: vi.fn().mockResolvedValue(true),
-    safePipeline: vi.fn().mockResolvedValue([[null, 1], [null, 1], [null, 1], [null, 1]]),
+    safePipeline: vi.fn().mockResolvedValue([
+      [null, 1],
+      [null, 1],
+      [null, 1],
+      [null, 1],
+    ]),
     safeScan: vi.fn().mockResolvedValue([]),
     safeDel: vi.fn().mockResolvedValue(0),
     safeQuit: vi.fn().mockResolvedValue(undefined),
@@ -53,12 +70,25 @@ vi.mock('./ringBuffer.js', () => {
       this.maxSize = maxSize;
       this._data = [];
     }
-    push(item) { this._data.push(item); if (this._data.length > this.maxSize) this._data.shift(); }
-    toArray() { return [...this._data]; }
-    get length() { return this._data.length; }
-    forEach(fn) { this._data.forEach(fn); }
-    filter(fn) { return this._data.filter(fn); }
-    clear() { this._data = []; }
+    push(item) {
+      this._data.push(item);
+      if (this._data.length > this.maxSize) this._data.shift();
+    }
+    toArray() {
+      return [...this._data];
+    }
+    get length() {
+      return this._data.length;
+    }
+    forEach(fn) {
+      this._data.forEach(fn);
+    }
+    filter(fn) {
+      return this._data.filter(fn);
+    }
+    clear() {
+      this._data = [];
+    }
   }
   return { RingBuffer: MockRingBuffer };
 });

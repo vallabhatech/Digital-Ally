@@ -2,8 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 let mockRedisStatus = 'ready';
 const mockRedisInstance = {
-  get status() { return mockRedisStatus; },
-  set status(v) { mockRedisStatus = v; },
+  get status() {
+    return mockRedisStatus;
+  },
+  set status(v) {
+    mockRedisStatus = v;
+  },
   on: vi.fn(),
   quit: vi.fn().mockResolvedValue(undefined),
   get: vi.fn().mockResolvedValue(null),
@@ -13,7 +17,10 @@ const mockRedisInstance = {
   pipeline: vi.fn(() => ({
     incr: vi.fn(),
     expire: vi.fn(),
-    exec: vi.fn().mockResolvedValue([[null, 1], [null, 1]]),
+    exec: vi.fn().mockResolvedValue([
+      [null, 1],
+      [null, 1],
+    ]),
   })),
   scan: vi.fn().mockResolvedValue(['0', ['key1', 'key2']]),
   del: vi.fn().mockResolvedValue(2),
