@@ -63,7 +63,7 @@ export const DashboardPage: React.FC = () => {
         `Business: ${businessName}`,
         `Generated website: ${generatedCode ? 'Yes' : 'No'}`,
         'Traffic, sales, campaign, and review analytics: Not connected.',
-      ].join('\\n');
+      ].join('\n');
 
       const analysis = await analyzeAndTranslateDashboard({
         dashboardData: dashboardSnapshot,
@@ -156,7 +156,6 @@ export const DashboardPage: React.FC = () => {
               {analysisResult}
             </div>
           )}
-        </DashboardCard>
         </DashboardCard>
       </div>
     </div>

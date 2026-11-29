@@ -1,21 +1,15 @@
-import React, { useState, useCallback, createContext, useEffect } from 'react';
+import React, { createContext, useCallback, useEffect, useState } from 'react';
 import { useGeneration } from '@/hooks/useGeneration';
-import { checkGeminiHealth, GeminiHealthStatus } from '@/features/generation/geminiService';
-import { GeminiHealthStatus } from '@/services/geminiService';
+import { checkGeminiHealth } from '@/features/generation/geminiService';
+import type { GeminiHealthStatus } from '@/features/generation/geminiService';
 import { LANGUAGES, TRANSLATIONS, COLOR_PALETTES } from '@/shared/constants';
-import { AppContextType } from '@/shared/types';
+import type { AppContextType } from '@/shared/types';
 import {
-  AiProcessingMode,
   clearPrivacyPreference,
   loadPrivacyPreference,
   savePrivacyPreference,
 } from '@/shared/privacy';
-import {
-  AiProcessingMode,
-  clearPrivacyPreference,
-  loadPrivacyPreference,
-  savePrivacyPreference,
-} from '@/shared/privacy';
+import type { AiProcessingMode } from '@/shared/privacy';
 import {
   modificationSchema,
   newsletterFormSchema,
@@ -60,7 +54,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       let message = TRANSLATIONS[language]?.[key] || TRANSLATIONS['en-US'][key] || key;
       if (params) {
         for (const [paramKey, paramValue] of Object.entries(params)) {
-          message = message.replace(`{${paramKey}}`, String(paramValue));
+          message = message.replace('{' + paramKey + '}', String(paramValue));
         }
       }
       return message;
@@ -85,38 +79,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
         return;
       }
+
       const result = await checkGeminiHealth({ retries: 2, delayMs: 500 });
-      if (active) {
-        setHealthStatus(result);
-      }
+      if (active) setHealthStatus(result);
     };
 
-    validateHealth();
+    void validateHealth();
 
     return () => {
       active = false;
     };
   }, [privacyMode]);
 
-  const handleGenerateWrapper = useCallback(
-    async (options?: { modPrompt?: string }) => {
-      if (!healthStatus.ok) {
-        setError(healthStatus.message);
-        setPageState('form');
-        return;
-      }
-
-      const formData = sanitizeFormData({
-        userName,
-        businessName,
-        userEmail,
-        userPhone,
-        prompt,
-        services,
-        location,
-        themeColor,
-        selectedPalette,
-      });
   const setPrivacyMode = useCallback((mode: AiProcessingMode) => {
     savePrivacyPreference(mode);
     setPrivacyModeState(mode);
@@ -124,20 +98,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const handleGenerateWrapper = useCallback(
-    async (options?: { modPrompt?: string }) => {
+    async (options?: { modPrompt?: string; prompt?: string }) => {
+      if (!healthStatus.ok) {
+        setError(healthStatus.message);
+        setPageState('form');
+        return;
+      }
+
+      const activePrompt = options?.prompt ?? prompt;
       const formData = sanitizeFormData({
         userName,
         businessName,
         userEmail,
         userPhone,
-        prompt,
+        prompt: activePrompt,
         services,
         location,
         themeColor,
         selectedPalette,
       });
 
-      setLastPrompt(prompt);
+      setLastPrompt(activePrompt);
       setPageState('loading');
       setError(null);
       setGeneratedUrl('');
@@ -150,12 +131,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         },
       });
 
-      if (result.success === true) {
       if (result.success) {
         if (result.code.trim().toLowerCase().startsWith('<!doctype html')) {
           setGeneratedCode(result.code);
           setPageState('result');
-          setGeneratedUrl(`data:text/html;charset=utf-8,${encodeURIComponent(result.code)}`);
+          setGeneratedUrl('data:text/html;charset=utf-8,' + encodeURIComponent(result.code));
           setRetryCount(0);
         } else {
           setError(t('updateFailed'));
@@ -163,15 +143,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setPageState('result');
         }
       } else {
-        setError(`Failed to generate website: ${result.error}`);
+        setError('Failed to generate website: ' + result.error);
         setGeneratedCode(generatedCode || '');
         setPageState('result');
         setRetryCount((prev) => prev + 1);
       }
 
-      if (options?.modPrompt) {
-        setModificationPrompt('');
-      }
+      if (options?.modPrompt) setModificationPrompt('');
     },
     [
       healthStatus,
@@ -199,7 +177,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       t
     );
 
-    if (validation.success === false) {
+    if (!validation.success) {
       setError(validation.firstError);
       return;
     }
@@ -214,7 +192,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       t
     );
 
-    if (validation.success === false) {
+    if (!validation.success) {
       setError(validation.firstError);
       return;
     }
@@ -224,22 +202,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     try {
       const result = await generateNewsletterContent({ prompt, businessName });
-      if (result.success === true) {
+      if (result.success) {
         setNewsletter(result.newsletterText);
       } else {
-        setError(`Failed to generate newsletter: ${result.error}`);
+        setError('Failed to generate newsletter: ' + result.error);
       }
-    } catch (error) {
-      setError(error instanceof Error ? error.message : 'An unknown error occurred.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An unknown error occurred.');
     } finally {
       setIsGeneratingPost(false);
-    const result = await generateNewsletterContent({ prompt, businessName });
-    if (result.success) {
-      setNewsletter(result.newsletterText);
-    } else {
-      setError(`Failed to generate newsletter: ${result.error}`);
     }
-    setIsGeneratingPost(false);
   }, [prompt, businessName, generatedUrl, t, generateNewsletterContent]);
 
   const handleSelectExample = useCallback((examplePrompt: string) => {
@@ -254,9 +226,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     if (lastPrompt) {
-      setPrompt(lastPrompt);
       setRetryCount((prev) => prev + 1);
-      await handleGenerateWrapper();
+      await handleGenerateWrapper({ prompt: lastPrompt });
     } else {
       setError('No previous prompt to retry.');
     }
@@ -289,17 +260,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setPrivacyModeState(null);
   }, [reset]);
 
-  const setPrivacyMode = useCallback((mode: AiProcessingMode) => {
-    savePrivacyPreference(mode);
-    setPrivacyModeState(mode);
-  }, []);
-
   const reviewPrivacyChoice = useCallback(() => {
     clearPrivacyPreference();
     setPrivacyModeState(null);
   }, []);
 
-  const value = {
+  const value: AppContextType = {
     privacyMode,
     setPrivacyMode,
     reviewPrivacyChoice,

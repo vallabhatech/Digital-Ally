@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { getServerConfig, getModelForTask, getPublicConfig, AI_TASKS } from './config.js';
+import { getModelForTask, getPublicConfig, AI_TASKS } from './config.js';
 
 describe('server config', () => {
   const originalEnv = { ...process.env };

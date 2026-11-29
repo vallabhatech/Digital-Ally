@@ -6,7 +6,8 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from './genaiClient.js';
-import Redis from 'ioredis';
+import { getRedis, getMetrics, safeGet, safeSet, safeScan, safeDel, safePipeline, safeQuit } from './db.js';
+import { RingBuffer } from './ringBuffer.js';
 import cron from 'node-cron';
 import crypto from 'crypto';
 import { createLogger } from './logger.js';
@@ -125,7 +126,7 @@ function trackError(ip) {
   if (errors.length > ERROR_THRESHOLD) {
     blockedIPs.set(ip, now + BLOCK_DURATION);
     console.warn(
-      `Client ${ip} blocked for 1 hour due to ${validErrors.length} errors in 10 minutes`
+      `Client ${ip} blocked for 1 hour due to ${errors.length} errors in 10 minutes`
     );
   }
 
