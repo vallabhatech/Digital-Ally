@@ -131,7 +131,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         },
       });
 
-      if (result.success) {
+      if (result.success === true) {
         if (result.code.trim().toLowerCase().startsWith('<!doctype html')) {
           setGeneratedCode(result.code);
           setPageState('result');
@@ -177,7 +177,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       t
     );
 
-    if (!validation.success) {
+    if (validation.success === false) {
       setError(validation.firstError);
       return;
     }
@@ -192,7 +192,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       t
     );
 
-    if (!validation.success) {
+    if (validation.success === false) {
       setError(validation.firstError);
       return;
     }
@@ -202,7 +202,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     try {
       const result = await generateNewsletterContent({ prompt, businessName });
-      if (result.success) {
+      if (result.success === true) {
         setNewsletter(result.newsletterText);
       } else {
         setError('Failed to generate newsletter: ' + result.error);
